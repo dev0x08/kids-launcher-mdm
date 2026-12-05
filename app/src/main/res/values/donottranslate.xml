@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Kids Launcher</string>
+    <string name="app_name" translatable="false">Quản lý điện thoại trẻ em</string>
     <!--
       -
       - Settings
@@ -63,7 +63,7 @@
     <!-- Legal -->
     <string name="legal_info_text"><![CDATA[
         <h2>μLauncher</h2>
-        Modifications to Launcher.
+        Bản sửa đổi của Launcher.
         <p><a href=\"https://github.com/jrpie/launcher\">github.com/jrpie/launcher</a></p>
 
         <p>MIT License</p>
@@ -73,7 +73,7 @@
         <br/><br/>
 
         <h2>Launcher</h2>
-        The original project by Finn Glas.
+        Dự án gốc của Finn Glas.
         <p><a href=\"https://github.com/finnmglas/launcher\">github.com/finnmglas/launcher</a></p>
 
         <p>MIT License</p>

@@ -31,7 +31,7 @@ class ReportCrashActivity : AppCompatActivity() {
         binding.reportCrashButtonCopy.setOnClickListener {
             copyToClipboard(
                 this,
-                "Device Info:\n${getDeviceInfo(this)}\n\nCrash Log:\n${report}"
+                "Thông tin thiết bị:\n${getDeviceInfo(this)}\n\nNhật ký sự cố:\n${report}"
             )
         }
 
