@@ -1,24 +1,24 @@
 ---
-name: Feature request
-about: Suggest an idea for this project
+name: Đề xuất tính năng
+about: Đề xuất ý tưởng cho dự án này
 title: '[feature] '
 labels: enhancement
 assignees: ''
 
 ---
 
-# <!--MANDATORY--> Please describe the problem to be solved
+# <!--MANDATORY--> Mô tả vấn đề cần giải quyết
 
-<!-- Add a clear and concise description of the addressed problem. Don't say "add a button such that ... " but **why** this button should be added. This is very important as it allows to discuss alternative solutions. -->
+<!-- Mô tả rõ ràng, ngắn gọn vấn đề. Không chỉ đề xuất thêm nút mà hãy giải thích vì sao cần nút đó, để có thể thảo luận các phương án khác. -->
 
-# <!--OPTIONAL--> Describe the solution you would suggest
+# <!--OPTIONAL--> Mô tả giải pháp đề xuất
 
-<!-- A description of the solution, e.g. "add a button to the settings activity. When clicking that button ..."  -->
+<!-- Mô tả giải pháp, ví dụ: thêm nút trong Cài đặt và hành động khi nhấn nút.  -->
 
-# <!--OPTIONAL--> Describe alternative solutions you've considered
+# <!--OPTIONAL--> Mô tả các giải pháp khác đã cân nhắc
 
-<!-- A description of any alternative solutions or features you've considered. -->
+<!-- Mô tả những giải pháp hoặc tính năng thay thế đã cân nhắc. -->
 
-# <!--OPTIONAL--> Additional info
+# <!--OPTIONAL--> Thông tin bổ sung
 
-<!-- Add any other info, comments or screenshots about the feature request here. -->
+<!-- Thêm thông tin, nhận xét hoặc ảnh chụp màn hình liên quan. -->

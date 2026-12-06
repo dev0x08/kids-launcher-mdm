@@ -22,7 +22,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="16sp"
-            tools:text="Kid's Headphones" />
+            tools:text="Tai nghe của bé" />
 
         <TextView
             android:id="@+id/bluetooth_device_status"
@@ -31,7 +31,7 @@
             android:textSize="13sp"
             android:textColor="?android:attr/textColorSecondary"
             android:visibility="gone"
-            tools:text="Connected" />
+            tools:text="Đã kết nối" />
     </LinearLayout>
 
     <TextView

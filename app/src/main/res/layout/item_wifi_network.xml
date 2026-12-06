@@ -33,7 +33,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="16sp"
-            tools:text="Home WiFi" />
+            tools:text="Wi-Fi gia đình" />
 
         <TextView
             android:id="@+id/wifi_network_status"
@@ -42,7 +42,7 @@
             android:textSize="13sp"
             android:textColor="?android:attr/textColorSecondary"
             android:visibility="gone"
-            tools:text="Connected" />
+            tools:text="Đã kết nối" />
     </LinearLayout>
 
     <ImageView
