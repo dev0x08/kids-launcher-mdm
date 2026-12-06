@@ -211,4 +211,9 @@
       -->
     <string name="content_description_close">Đóng</string>
     <string name="toast_cant_launch_app">Lỗi: Không thể mở ứng dụng</string>
+    <string name="home_setup_title">Thiết lập KidSpace</string>
+    <string name="home_setup_unenrolled">Chưa kết nối máy chủ. Mở Cài đặt, nhập URL máy chủ và mã đăng ký.</string>
+    <string name="home_setup_not_owner">Đã kết nối máy chủ, nhưng chưa có quyền chủ sở hữu thiết bị. Chức năng quản lý đầy đủ chưa hoạt động.</string>
+    <string name="home_choose_launcher">Chọn màn hình chính mặc định</string>
+    <string name="home_open_apps">Danh sách ứng dụng</string>
 </resources>

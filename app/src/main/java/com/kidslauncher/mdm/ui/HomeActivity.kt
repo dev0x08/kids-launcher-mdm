@@ -1,6 +1,12 @@
 package com.kidslauncher.mdm.ui
 
 import android.app.ActivityManager
+import android.app.admin.DevicePolicyManager
+import android.util.Log
+import android.view.View
+import android.widget.Toast
+import com.kidslauncher.mdm.R
+import com.kidslauncher.mdm.openSettings
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -105,6 +111,17 @@ class HomeActivity : UIObjectActivity() {
         // Initialise layout
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.homeOpenApps.setOnClickListener { openAppsList(this, excludePinned = false) }
+        binding.homeOpenSettings.setOnClickListener { openSettings(this) }
+        binding.homeChooseLauncher.setOnClickListener {
+            try {
+                setDefaultHomeScreen(this, checkDefault = true)
+            } catch (e: Exception) {
+                Log.w("KidSpace", "Home role chooser unavailable", e)
+                Toast.makeText(this, R.string.alert_cant_choose_home_screen, Toast.LENGTH_LONG).show()
+            }
+        }
+        updateSetupPanel()
 
         minimalistAdapter = MinimalistHomeAdapter(this)
         binding.homeMinimalistList.layoutManager = LinearLayoutManager(this)
@@ -198,11 +215,10 @@ class HomeActivity : UIObjectActivity() {
         super.onStart()
         if (bootLocked) return
 
-        // First launch: mark it done and try to set the default home screen
+        // First launch: show the UI before any optional system role chooser.
         if (!LauncherPreferences.internal().started()) {
             LauncherPreferences.internal().started(true)
             LauncherPreferences.internal().startedTime(System.currentTimeMillis() / 1000L)
-            setDefaultHomeScreen(this, checkDefault = true)
             requestNotificationPermission(this)
         }
 
@@ -234,6 +250,16 @@ class HomeActivity : UIObjectActivity() {
         // screen is showing can't be used to bounce back into the drawer/home list underneath it.
         if (redirectToLockScreenIfLocked()) return
         minimalistAdapter.updateAppsList()
+        updateSetupPanel()
+    }
+
+    private fun updateSetupPanel() {
+        val enrolled = !LauncherPreferences.mdm().deviceToken().isNullOrBlank()
+        val owner = getSystemService(DevicePolicyManager::class.java)?.isDeviceOwnerApp(packageName) == true
+        binding.homeSetup.visibility = if (!enrolled || !owner) View.VISIBLE else View.GONE
+        binding.homeSetupStatus.setText(if (enrolled) R.string.home_setup_not_owner else R.string.home_setup_unenrolled)
+        // Do not offer a launcher-role change on a managed device.
+        binding.homeChooseLauncher.visibility = if (!owner && !enrolled) View.VISIBLE else View.GONE
     }
 
     /** @return true if currently locked (and [LockActivity] was launched). */
@@ -280,7 +306,7 @@ class HomeActivity : UIObjectActivity() {
         if (!bootLocked) {
             LauncherPreferences.getSharedPreferences()
                 .unregisterOnSharedPreferenceChangeListener(sharedPreferencesListener)
-            minimalistAdapter.destroy()
+            if (::minimalistAdapter.isInitialized) minimalistAdapter.destroy()
         }
         super.onDestroy()
     }
