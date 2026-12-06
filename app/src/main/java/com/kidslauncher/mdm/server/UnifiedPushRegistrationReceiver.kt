@@ -39,6 +39,7 @@ const val EXTRA_REASON = "reason"
  */
 class UnifiedPushRegistrationReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        if (android.os.Build.VERSION.SDK_INT < 34) return
         if (!LauncherPreferences.mdm().unifiedpushDistributorEnabled()) return
 
         val token = intent.getStringExtra(EXTRA_TOKEN)

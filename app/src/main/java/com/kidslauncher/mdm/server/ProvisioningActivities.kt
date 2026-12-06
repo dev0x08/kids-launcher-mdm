@@ -12,8 +12,8 @@ import com.kidslauncher.mdm.server.dto.ProvisioningExtras
 private const val LOG_TAG = "ProvisioningActivities"
 
 private fun Intent.adminExtrasBundle(): PersistableBundle? =
-    getParcelableExtra(
-        DevicePolicyManager.EXTRA_PROVISIONING_ADMIN_EXTRAS_BUNDLE,
+    androidx.core.content.IntentCompat.getParcelableExtra(
+        this, DevicePolicyManager.EXTRA_PROVISIONING_ADMIN_EXTRAS_BUNDLE,
         PersistableBundle::class.java,
     )
 

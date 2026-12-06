@@ -174,8 +174,8 @@ class BluetoothDevicesActivity : UIObjectActivity() {
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(ctx: Context?, intent: Intent?) {
                 if (intent?.action != BluetoothDevice.ACTION_BOND_STATE_CHANGED) return
-                val device = intent.getParcelableExtra(
-                    BluetoothDevice.EXTRA_DEVICE,
+                val device = androidx.core.content.IntentCompat.getParcelableExtra(
+                    intent, BluetoothDevice.EXTRA_DEVICE,
                     BluetoothDevice::class.java,
                 ) ?: return
                 val bondState = intent.getIntExtra(

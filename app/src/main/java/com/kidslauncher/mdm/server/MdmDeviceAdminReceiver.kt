@@ -32,8 +32,8 @@ class MdmDeviceAdminReceiver : DeviceAdminReceiver() {
         super.onProfileProvisioningComplete(context, intent)
         Log.i(LOG_TAG, "Provisioning complete")
 
-        val bundle = intent.getParcelableExtra(
-            DevicePolicyManager.EXTRA_PROVISIONING_ADMIN_EXTRAS_BUNDLE,
+        val bundle = androidx.core.content.IntentCompat.getParcelableExtra(
+            intent, DevicePolicyManager.EXTRA_PROVISIONING_ADMIN_EXTRAS_BUNDLE,
             PersistableBundle::class.java,
         )
 
