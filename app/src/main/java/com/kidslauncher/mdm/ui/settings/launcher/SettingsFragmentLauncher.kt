@@ -50,14 +50,14 @@ import kotlinx.coroutines.withContext
 private const val LOG_TAG = "SettingsFragmentLauncher"
 
 /**
- * "Set"/"Not set" alone left no way to tell *which* key is configured, or to notice a stale one
+ * "Set"/"Chưa thiết lập" alone left no way to tell *which* key is configured, or to notice a stale one
  * from a prior scan - reported directly after the Tailscale key visibly worked but the summary
  * gave no indication anything had actually changed. Shows just enough (a masked prefix plus the
  * real last 4 characters) to recognize the value without displaying the secret itself on a screen
  * anyone glancing at the phone could read.
  */
 private fun maskedSecretSummary(value: String?): String {
-    if (value.isNullOrBlank()) return "Not set"
+    if (value.isNullOrBlank()) return "Chưa thiết lập"
     val tail = value.takeLast(4)
     return "••••••••$tail"
 }
@@ -65,7 +65,7 @@ private fun maskedSecretSummary(value: String?): String {
 /** The stored key is deleted once the device joins (see TsnetClient.clearAuthKeyIfJoined). */
 private fun tailscaleAuthKeySummary(context: Context, value: String?): String =
     if (value.isNullOrBlank() && TsnetClient.hasSavedIdentity(context)) {
-        "Joined - key removed from this phone after setup"
+        "Đã kết nối - khóa đã được xóa khỏi điện thoại sau khi thiết lập"
     } else {
         maskedSecretSummary(value)
     }
@@ -433,7 +433,7 @@ class SettingsFragmentLauncher : PreferenceFragmentCompat() {
                     // than relying on a full screen recreation. Read the actual persisted values
                     // back rather than trusting extras.tailscaleAuthKey directly - a blank value in
                     // the scanned QR leaves whatever key was already configured untouched, and the
-                    // summary should reflect that instead of falsely showing "Not set".
+                    // summary should reflect that instead of falsely showing "Chưa thiết lập".
                     val mdm = LauncherPreferences.mdm()
                     findPreference<Preference>(mdm.keys().serverUrl())?.summary = mdm.serverUrl()
                     findPreference<Preference>(mdm.keys().tailscaleAuthKey())?.summary =

@@ -33,7 +33,7 @@
             android:layout_height="wrap_content"
             android:padding="24dp"
             android:visibility="gone"
-            tools:text="Scanning…" />
+            tools:text="Đang quét…" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/wifi_networks_list"

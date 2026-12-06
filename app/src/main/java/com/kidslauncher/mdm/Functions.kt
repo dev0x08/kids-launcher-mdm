@@ -201,7 +201,7 @@ fun getDeviceInfo(context: Context): String {
 
 fun copyToClipboard(context: Context, text: String) {
     val clipboardManager = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-    val clipData = ClipData.newPlainText("Debug Info", text)
+    val clipData = ClipData.newPlainText("Thông tin gỡ lỗi", text)
     clipboardManager.setPrimaryClip(clipData)
 }
 

@@ -4,212 +4,211 @@
       - Home
       -
       -->
-    <string name="alert_cant_open_title">Can\'t open app</string>
-    <string name="alert_cant_open_message">Want to change its settings?</string>
+    <string name="alert_cant_open_title">Không thể mở ứng dụng</string>
+    <string name="alert_cant_open_message">Bạn muốn thay đổi cài đặt của ứng dụng này?</string>
 
     <!--
       -
       - Kid Mode lock screen
       -
       -->
-    <string name="lock_reason_bedtime">It\'s bedtime. This phone is locked until morning.</string>
-    <string name="lock_reason_screen_time">Screen time is over for now.</string>
-    <string name="lock_reason_parent">A parent has locked this phone for now.</string>
-    <string name="lock_enter_unlock_code">Enter unlock code</string>
-    <string name="lock_unlock_code_dialog_title">Unlock code</string>
-    <string name="lock_unlock_code_not_configured">No unlock code has been set up for this phone.</string>
-    <string name="lock_unlock_code_wrong">That code didn\'t match. Try again.</string>
+    <string name="lock_reason_bedtime">Đã đến giờ đi ngủ. Điện thoại sẽ bị khóa đến sáng.</string>
+    <string name="lock_reason_screen_time">Đã hết thời gian sử dụng.</string>
+    <string name="lock_reason_parent">Phụ huynh đã tạm khóa điện thoại này.</string>
+    <string name="lock_enter_unlock_code">Nhập mã mở khóa</string>
+    <string name="lock_unlock_code_dialog_title">Mã mở khóa</string>
+    <string name="lock_unlock_code_not_configured">Điện thoại chưa được thiết lập mã mở khóa.</string>
+    <string name="lock_unlock_code_wrong">Mã không đúng. Vui lòng thử lại.</string>
 
     <!--
       -
       - Quick Controls (swipe-left screen)
       -
       -->
-    <string name="quick_controls_title">Quick Controls</string>
-    <string name="quick_controls_wifi">WiFi</string>
+    <string name="quick_controls_title">Điều khiển nhanh</string>
+    <string name="quick_controls_wifi">Wi-Fi</string>
     <string name="quick_controls_bluetooth">Bluetooth</string>
-    <string name="quick_controls_brightness">Screen brightness</string>
-    <string name="quick_controls_empty">Nothing has been turned on for this screen yet.</string>
-    <string name="quick_controls_manage_networks">Manage networks</string>
-    <string name="quick_controls_manage_devices">Manage devices</string>
-    <string name="lock_unlock_code_locked_out">Too many wrong codes entered. Try again in 15 minutes.</string>
+    <string name="quick_controls_brightness">Độ sáng màn hình</string>
+    <string name="quick_controls_empty">Chưa bật tùy chọn nào cho màn hình này.</string>
+    <string name="quick_controls_manage_networks">Quản lý mạng</string>
+    <string name="quick_controls_manage_devices">Quản lý thiết bị</string>
+    <string name="lock_unlock_code_locked_out">Nhập sai quá nhiều lần. Vui lòng thử lại sau 15 phút.</string>
 
     <!--
       -
       - WiFi networks picker (Quick Controls "Manage networks")
       -
       -->
-    <string name="wifi_networks_title">WiFi networks</string>
-    <string name="wifi_networks_scanning">Scanning…</string>
-    <string name="wifi_networks_empty">No networks found. Tap Scan to try again.</string>
-    <string name="wifi_networks_scan">Scan</string>
-    <string name="wifi_networks_connected">Connected</string>
-    <string name="wifi_networks_saved">Saved</string>
-    <string name="wifi_networks_connecting">Connecting…</string>
-    <string name="wifi_networks_connect_failed">Couldn\'t connect. Check the password and try again.</string>
-    <string name="wifi_networks_password_title">Enter password</string>
-    <string name="wifi_networks_password_hint">Password</string>
-    <string name="wifi_networks_connect">Connect</string>
-    <string name="wifi_networks_forget">Forget</string>
-    <string name="wifi_networks_cancel">Cancel</string>
+    <string name="wifi_networks_title">Mạng Wi-Fi</string>
+    <string name="wifi_networks_scanning">Đang quét…</string>
+    <string name="wifi_networks_empty">Không tìm thấy mạng. Nhấn Quét để thử lại.</string>
+    <string name="wifi_networks_scan">Quét</string>
+    <string name="wifi_networks_connected">Đã kết nối</string>
+    <string name="wifi_networks_saved">Đã lưu</string>
+    <string name="wifi_networks_connecting">Đang kết nối…</string>
+    <string name="wifi_networks_connect_failed">Không thể kết nối. Kiểm tra mật khẩu và thử lại.</string>
+    <string name="wifi_networks_password_title">Nhập mật khẩu</string>
+    <string name="wifi_networks_password_hint">Mật khẩu</string>
+    <string name="wifi_networks_connect">Kết nối</string>
+    <string name="wifi_networks_forget">Quên mạng</string>
+    <string name="wifi_networks_cancel">Hủy</string>
 
     <!--
       -
       - Bluetooth devices picker (Quick Controls "Manage devices")
       -
       -->
-    <string name="bluetooth_devices_title">Bluetooth devices</string>
-    <string name="bluetooth_devices_scanning">Scanning…</string>
-    <string name="bluetooth_devices_empty">No devices found nearby. Tap Scan to try again.</string>
-    <string name="bluetooth_devices_scan">Scan</string>
-    <string name="bluetooth_devices_paired">Paired</string>
-    <string name="bluetooth_devices_connected">Connected</string>
-    <string name="bluetooth_devices_pairing">Pairing…</string>
-    <string name="bluetooth_devices_pair_failed">Couldn\'t pair with this device.</string>
-    <string name="bluetooth_devices_forget">Forget</string>
-    <string name="bluetooth_devices_connect">Connect</string>
-    <string name="bluetooth_devices_disconnect">Disconnect</string>
+    <string name="bluetooth_devices_title">Thiết bị Bluetooth</string>
+    <string name="bluetooth_devices_scanning">Đang quét…</string>
+    <string name="bluetooth_devices_empty">Không tìm thấy thiết bị gần đây. Nhấn Quét để thử lại.</string>
+    <string name="bluetooth_devices_scan">Quét</string>
+    <string name="bluetooth_devices_paired">Đã ghép nối</string>
+    <string name="bluetooth_devices_connected">Đã kết nối</string>
+    <string name="bluetooth_devices_pairing">Đang ghép nối…</string>
+    <string name="bluetooth_devices_pair_failed">Không thể ghép nối thiết bị này.</string>
+    <string name="bluetooth_devices_forget">Quên thiết bị</string>
+    <string name="bluetooth_devices_connect">Kết nối</string>
+    <string name="bluetooth_devices_disconnect">Ngắt kết nối</string>
 
     <!--
       -
       - Settings
       -
       -->
-    <string name="settings_title">Settings</string>
+    <string name="settings_title">Cài đặt</string>
 
-    <string name="settings_theme_color_theme_item_default">Default</string>
-    <string name="settings_theme_color_theme_item_dark">Dark</string>
-    <string name="settings_theme_color_theme_item_light">Light</string>
-    <string name="settings_theme_color_theme_item_green">Green</string>
-    <string name="settings_theme_color_theme_item_amber">Amber</string>
-    <string name="settings_theme_color_theme_item_dynamic">Dynamic</string>
+    <string name="settings_theme_color_theme_item_default">Mặc định</string>
+    <string name="settings_theme_color_theme_item_dark">Tối</string>
+    <string name="settings_theme_color_theme_item_light">Sáng</string>
+    <string name="settings_theme_color_theme_item_green">Xanh lá</string>
+    <string name="settings_theme_color_theme_item_amber">Hổ phách</string>
+    <string name="settings_theme_color_theme_item_dynamic">Linh hoạt</string>
 
-    <string name="settings_display_rotate_screen">Rotate screen</string>
+    <string name="settings_display_rotate_screen">Xoay màn hình</string>
 
-    <string name="settings_apps_hidden">Hidden apps</string>
+    <string name="settings_apps_hidden">Ứng dụng đã ẩn</string>
 
-    <string name="settings_meta_version">Version</string>
+    <string name="settings_meta_version">Phiên bản</string>
 
-    <string name="settings_mdm_server_url">Server URL</string>
-    <string name="settings_mdm_tailscale_auth_key">Tailscale auth key</string>
-    <string name="settings_mdm_not_set">Not set</string>
-    <string name="settings_mdm_scan_setup_qr">Scan setup QR</string>
-    <string name="settings_mdm_scan_setup_qr_summary">Applies server URL, Tailscale key, and enrollment code from the admin site\'s per-device QR code in one scan</string>
-    <string name="settings_mdm_scan_setup_qr_prompt">Point the camera at the setup QR code on the admin site</string>
-    <string name="settings_mdm_enroll_now">Enroll with code</string>
-    <string name="dialog_enrollment_code_title">Enter enrollment code</string>
-    <string name="toast_mdm_enroll_missing_fields">Set the server URL first.</string>
-    <string name="toast_mdm_enroll_missing_code">Enter the enrollment code shown on the admin site.</string>
-    <string name="toast_mdm_enroll_success">Enrolled successfully.</string>
-    <string name="toast_mdm_enroll_failure">Enrollment failed: %1$s</string>
-    <string name="toast_mdm_scan_qr_invalid">That QR code isn\'t a valid setup code from the admin site.</string>
-    <string name="toast_mdm_scan_qr_cancelled">Scan cancelled.</string>
+    <string name="settings_mdm_server_url">URL máy chủ</string>
+    <string name="settings_mdm_tailscale_auth_key">Khóa xác thực Tailscale</string>
+    <string name="settings_mdm_not_set">Chưa thiết lập</string>
+    <string name="settings_mdm_scan_setup_qr">Quét QR thiết lập</string>
+    <string name="settings_mdm_scan_setup_qr_summary">Áp dụng URL máy chủ, khóa Tailscale và mã đăng ký từ mã QR riêng của thiết bị trên trang quản trị chỉ bằng một lần quét</string>
+    <string name="settings_mdm_scan_setup_qr_prompt">Hướng camera vào mã QR thiết lập trên trang quản trị</string>
+    <string name="settings_mdm_enroll_now">Đăng ký bằng mã</string>
+    <string name="dialog_enrollment_code_title">Nhập mã đăng ký</string>
+    <string name="toast_mdm_enroll_missing_fields">Hãy thiết lập URL máy chủ trước.</string>
+    <string name="toast_mdm_enroll_missing_code">Nhập mã đăng ký hiển thị trên trang quản trị.</string>
+    <string name="toast_mdm_enroll_success">Đăng ký thành công.</string>
+    <string name="toast_mdm_enroll_failure">Đăng ký thất bại: %1$s</string>
+    <string name="toast_mdm_scan_qr_invalid">Mã QR này không phải mã thiết lập hợp lệ từ trang quản trị.</string>
+    <string name="toast_mdm_scan_qr_cancelled">Đã hủy quét.</string>
 
-    <string name="settings_mdm_sync_now">Sync now</string>
-    <string name="toast_mdm_sync_done">Sync complete.</string>
-    <string name="toast_mdm_sync_failed">Sync failed - couldn\'t reach the server.</string>
+    <string name="settings_mdm_sync_now">Đồng bộ ngay</string>
+    <string name="toast_mdm_sync_done">Đồng bộ hoàn tất.</string>
+    <string name="toast_mdm_sync_failed">Đồng bộ thất bại - không thể kết nối máy chủ.</string>
 
-    <string name="settings_mdm_restrictions_paused">Pause all restrictions</string>
-    <string name="settings_mdm_restrictions_paused_summary">Turns off kiosk mode, the schedule, and WiFi/Bluetooth restrictions until you turn this back on. Emergency use only, e.g. if an update causes a problem - stays off until you flip it back.</string>
+    <string name="settings_mdm_restrictions_paused">Tạm dừng mọi giới hạn</string>
+    <string name="settings_mdm_restrictions_paused_summary">Tắt chế độ kiosk, lịch và giới hạn Wi-Fi/Bluetooth cho đến khi bật lại. Chỉ dùng trong trường hợp khẩn cấp, ví dụ bản cập nhật gây lỗi.</string>
 
-    <string name="settings_mdm_unifiedpush_distributor_enabled">Push notifications for other apps</string>
-    <string name="settings_mdm_unifiedpush_distributor_enabled_summary">Lets other apps on this phone receive push notifications through this app (UnifiedPush) instead of needing a separate app installed for it. Off unless you turn it on.</string>
-    <string name="settings_mdm_usage_access">App time tracking</string>
-    <string name="settings_mdm_play_signin">Sign in to Google Play</string>
-    <string name="settings_mdm_play_signin_summary">For parents: signs your server in to Google Play so it can add and update Play apps. Start it from the parent website first (Settings → Google Play).</string>
-    <string name="play_signin_title">Sign in to Google Play</string>
-    <string name="play_signin_instructions">Sign in with the spare Google account you typed on the parent website. Your password goes only to Google; the phone then sends your server a one-time code and forgets the sign-in.</string>
-    <string name="play_signin_sending">Signed in - finishing on the server…</string>
-    <string name="play_signin_not_enrolled">This phone isn\'t enrolled with a server yet.</string>
-    <string name="play_signin_server_too_old">Your server needs updating before it can use Google Play.</string>
-    <string name="play_signin_failed">Couldn\'t reach the server: %1$s</string>
-    <string name="settings_mdm_usage_access_granted">Allowed - app groups\' daily time limits are counted on this phone.</string>
-    <string name="settings_mdm_usage_access_missing">Not allowed yet - tap to allow. Needed for app groups\' daily time limits. Restrictions lift for a moment while you do it, then come back.</string>
-    <string name="toast_mdm_usage_access_hint">Turn on usage access for this app, then press Back.</string>
-    <string name="app_group_time_up">Time\'s up for %1$s today</string>
-    <string name="app_group_outside_hours">%1$s isn\'t allowed right now</string>
-    <string name="app_group_paused">%1$s is paused</string>
+    <string name="settings_mdm_unifiedpush_distributor_enabled">Thông báo đẩy cho ứng dụng khác</string>
+    <string name="settings_mdm_unifiedpush_distributor_enabled_summary">Cho phép ứng dụng khác nhận thông báo đẩy qua ứng dụng này (UnifiedPush) mà không cần cài ứng dụng riêng. Mặc định tắt.</string>
+    <string name="settings_mdm_usage_access">Theo dõi thời gian sử dụng ứng dụng</string>
+    <string name="settings_mdm_play_signin">Đăng nhập Google Play</string>
+    <string name="settings_mdm_play_signin_summary">Dành cho phụ huynh: đăng nhập Google Play cho máy chủ để thêm và cập nhật ứng dụng. Bắt đầu từ trang phụ huynh (Cài đặt → Google Play).</string>
+    <string name="play_signin_title">Đăng nhập Google Play</string>
+    <string name="play_signin_instructions">Đăng nhập bằng tài khoản Google phụ đã nhập trên trang phụ huynh. Mật khẩu chỉ được gửi đến Google; điện thoại gửi mã dùng một lần cho máy chủ rồi xóa phiên đăng nhập.</string>
+    <string name="play_signin_sending">Đã đăng nhập - đang hoàn tất trên máy chủ…</string>
+    <string name="play_signin_not_enrolled">Điện thoại chưa đăng ký với máy chủ.</string>
+    <string name="play_signin_server_too_old">Cần cập nhật máy chủ trước khi sử dụng Google Play.</string>
+    <string name="play_signin_failed">Không thể kết nối máy chủ: %1$s</string>
+    <string name="settings_mdm_usage_access_granted">Đã cấp quyền - giới hạn thời gian hằng ngày của các nhóm ứng dụng được tính trên điện thoại này.</string>
+    <string name="settings_mdm_usage_access_missing">Chưa cấp quyền - nhấn để cấp. Quyền này cần thiết cho giới hạn thời gian hằng ngày của nhóm ứng dụng. Giới hạn sẽ tạm ngừng trong lúc cấp quyền rồi tự khôi phục.</string>
+    <string name="toast_mdm_usage_access_hint">Bật quyền truy cập dữ liệu sử dụng cho ứng dụng này, sau đó nhấn Quay lại.</string>
+    <string name="app_group_time_up">Nhóm %1$s đã hết thời gian hôm nay</string>
+    <string name="app_group_outside_hours">Nhóm %1$s hiện không được phép sử dụng</string>
+    <string name="app_group_paused">Nhóm %1$s đang tạm dừng</string>
 
-    <string name="settings_gate_dialog_title">Enter code to open settings</string>
+    <string name="settings_gate_dialog_title">Nhập mã để mở cài đặt</string>
 
-    <string name="alert_cant_choose_home_screen">Failed to open the home screen chooser. You need to choose a homescreen manually in Android Settings.</string>
-    <string name="toast_system_settings_unavailable">System settings aren\'t available right now.</string>
+    <string name="alert_cant_choose_home_screen">Không thể mở trình chọn màn hình chính. Hãy chọn màn hình chính trong Cài đặt Android.</string>
+    <string name="toast_system_settings_unavailable">Hiện không thể mở cài đặt hệ thống.</string>
 
     <!--
       -
       - List (Launchers app drawer)
       -
       -->
-    <string name="list_title_view">All Apps</string>
-    <string name="list_title_hidden">Hidden Apps</string>
+    <string name="list_title_view">Tất cả ứng dụng</string>
+    <string name="list_title_hidden">Ứng dụng đã ẩn</string>
 
-    <string name="list_app_hidden_add">Hide</string>
-    <string name="list_app_hidden_remove">Show</string>
-    <string name="list_app_minimalist_add">Add to home screen</string>
-    <string name="list_app_minimalist_remove">Remove from home screen</string>
-    <string name="list_app_rename">Rename</string>
+    <string name="list_app_hidden_add">Ẩn</string>
+    <string name="list_app_hidden_remove">Hiện</string>
+    <string name="list_app_minimalist_add">Thêm vào màn hình chính</string>
+    <string name="list_app_minimalist_remove">Xóa khỏi màn hình chính</string>
+    <string name="list_app_rename">Đổi tên</string>
 
-    <string name="settings">Settings</string>
-    <string name="snackbar_app_hidden">App hidden. You can make it visible again in settings.</string>
-    <string name="toast_minimalist_limit_reached">You can only add up to 10 apps to the home screen.</string>
-    <string name="undo">Undo</string>
-    <string name="dialog_rename_title">Rename %1$s</string>
-    <string name="dialog_select_color_red">Red</string>
-    <string name="dialog_select_color_alpha">Alpha</string>
-    <string name="dialog_select_color_blue">Blue</string>
-    <string name="dialog_select_color_green">Green</string>
-    <string name="dialog_select_color_color_hex">Color</string>
-    <string name="dialog_choose_color_title">Choose color</string>
-    <string name="dialog_cancel">Cancel</string>
-    <string name="settings_meta_licenses">Open Source Licenses</string>
-    <string name="legal_info_title">Open Source Licenses</string>
-    <string name="toast_activity_not_found_browser">Can\'t open URL: no browser found.</string>
+    <string name="settings">Cài đặt</string>
+    <string name="snackbar_app_hidden">Đã ẩn ứng dụng. Có thể hiện lại trong cài đặt.</string>
+    <string name="toast_minimalist_limit_reached">Chỉ có thể thêm tối đa 10 ứng dụng vào màn hình chính.</string>
+    <string name="undo">Hoàn tác</string>
+    <string name="dialog_rename_title">Đổi tên %1$s</string>
+    <string name="dialog_select_color_red">Đỏ</string>
+    <string name="dialog_select_color_alpha">Độ trong suốt</string>
+    <string name="dialog_select_color_blue">Xanh dương</string>
+    <string name="dialog_select_color_green">Xanh lá</string>
+    <string name="dialog_select_color_color_hex">Màu</string>
+    <string name="dialog_choose_color_title">Chọn màu</string>
+    <string name="dialog_cancel">Hủy</string>
+    <string name="settings_meta_licenses">Giấy phép mã nguồn mở</string>
+    <string name="legal_info_title">Giấy phép mã nguồn mở</string>
+    <string name="toast_activity_not_found_browser">Không thể mở URL: không tìm thấy trình duyệt.</string>
 
-    <string name="dialog_ok">Ok</string>
-    <string name="notification_crash_title">App crashed</string>
-    <string name="notification_crash_explanation">Sorry! Click for more information.</string>
-    <string name="notification_channel_ring">Find My Device ring</string>
-    <string name="notification_ring_title">Phone is ringing</string>
-    <string name="notification_ring_text">A parent triggered this from Find My Device.</string>
-    <string name="notification_ring_stop_action">Stop Ringing</string>
-    <string name="notification_channel_listener">Find My Device background connection</string>
-    <string name="notification_listener_title">Kids Device MDM</string>
-    <string name="notification_listener_text">Ready for parent commands (ring, lock, locate).</string>
-    <string name="notification_channel_vpn_filter">Content filter</string>
-    <string name="notification_vpn_filter_title">Content filter active</string>
-    <string name="notification_vpn_filter_text">Blocking ads and inappropriate content.</string>
-    <string name="notification_channel_app_install">App installs and updates</string>
-    <string name="notification_app_installing_title">Installing %1$s…</string>
-    <string name="notification_app_downloading_title">Downloading %1$s</string>
+    <string name="dialog_ok">OK</string>
+    <string name="notification_crash_title">Ứng dụng gặp sự cố</string>
+    <string name="notification_crash_explanation">Rất tiếc! Nhấn để xem thêm thông tin.</string>
+    <string name="notification_channel_ring">Chuông tìm thiết bị</string>
+    <string name="notification_ring_title">Điện thoại đang đổ chuông</string>
+    <string name="notification_ring_text">Phụ huynh đã kích hoạt chuông từ chức năng tìm thiết bị.</string>
+    <string name="notification_ring_stop_action">Dừng đổ chuông</string>
+    <string name="notification_channel_listener">Kết nối nền của chức năng tìm thiết bị</string>
+    <string name="notification_listener_title">Quản lý thiết bị trẻ em</string>
+    <string name="notification_listener_text">Sẵn sàng nhận lệnh từ phụ huynh (đổ chuông, khóa, định vị).</string>
+    <string name="notification_channel_vpn_filter">Bộ lọc nội dung</string>
+    <string name="notification_vpn_filter_title">Bộ lọc nội dung đang hoạt động</string>
+    <string name="notification_vpn_filter_text">Đang chặn quảng cáo và nội dung không phù hợp.</string>
+    <string name="notification_channel_app_install">Cài đặt và cập nhật ứng dụng</string>
+    <string name="notification_app_installing_title">Đang cài đặt %1$s…</string>
+    <string name="notification_app_downloading_title">Đang tải %1$s</string>
     <string name="notification_app_progress_detail">%1$d%% · %2$s</string>
     <string name="notification_app_progress_source">%1$s · %2$s</string>
-    <string name="download_source_google_play">from Google Play</string>
-    <string name="download_source_github">from GitHub</string>
-    <string name="download_source_server">from the home server</string>
-    <string name="time_left_minutes">about %1$d min left</string>
-    <string name="time_left_under_a_minute">less than a minute left</string>
-    <string name="notification_app_install_failed_title">Couldn\'t install %1$s</string>
+    <string name="download_source_google_play">từ Google Play</string>
+    <string name="download_source_github">từ GitHub</string>
+    <string name="download_source_server">từ máy chủ gia đình</string>
+    <string name="time_left_minutes">còn khoảng %1$d phút</string>
+    <string name="time_left_under_a_minute">còn chưa đến một phút</string>
+    <string name="notification_app_install_failed_title">Không thể cài đặt %1$s</string>
     <string name="crash_info"><![CDATA[
-        Looks like something went wrong, sorry about that!<br><br>
-        For privacy reasons, crash logs are not collected automatically.<br>
-        You can copy the crash report below for debugging.<br><br>
-        Note that crash logs might contain <strong>sensitive information</strong>, e.g. the name of an app you tried to launch.
-        <h2>What can I do now?</h2>
-        If this bug appears again and again, you can try:
+        Rất tiếc, đã xảy ra sự cố!<br><br>
+        Vì lý do riêng tư, nhật ký sự cố không được tự động thu thập.<br>
+        Bạn có thể sao chép báo cáo bên dưới để gỡ lỗi.<br><br>
+        Nhật ký có thể chứa <strong>thông tin nhạy cảm</strong>, ví dụ tên ứng dụng bạn đã thử mở.
+        <h2>Tôi có thể làm gì?</h2>
+        Nếu lỗi tiếp tục xảy ra, hãy thử:
         <ul>
-        <li>Force stop the app</li>
-        <li>Clear the app\'s storage (<strong>Your settings will be lost!</strong>)</li>
+        <li>Buộc dừng ứng dụng</li>
+        <li>Xóa dữ liệu ứng dụng (<strong>Cài đặt của bạn sẽ bị mất!</strong>)</li>
         </ul>
-        ]]>
-    </string>
-    <string name="report_crash_button_copy">Copy crash report to clipboard</string>
-    <string name="report_crash_title">App crashed</string>
-    <string name="notification_channel_crash">Crashes and Debug Information</string>
+        ]]></string>
+    <string name="report_crash_button_copy">Sao chép báo cáo sự cố vào bộ nhớ tạm</string>
+    <string name="report_crash_title">Ứng dụng gặp sự cố</string>
+    <string name="notification_channel_crash">Sự cố và thông tin gỡ lỗi</string>
     <!--
       -
       - Content Descriptions
       -
       -->
-    <string name="content_description_close">Close</string>
-    <string name="toast_cant_launch_app">Error: Can\'t launch app</string>
+    <string name="content_description_close">Đóng</string>
+    <string name="toast_cant_launch_app">Lỗi: Không thể mở ứng dụng</string>
 </resources>

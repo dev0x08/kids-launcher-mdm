@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Kids Launcher</string>
+    <string name="app_name" translatable="false">Quản lý điện thoại trẻ em</string>
     <!--
       -
       - Settings
@@ -63,20 +63,20 @@
     <!-- Legal -->
     <string name="legal_info_text"><![CDATA[
         <h2>μLauncher</h2>
-        Modifications to Launcher.
+        Bản sửa đổi của Launcher.
         <p><a href=\"https://github.com/jrpie/launcher\">github.com/jrpie/launcher</a></p>
 
-        <p>MIT License</p>
+        <p>Giấy phép MIT — diễn giải tiếng Việt</p><p>Theo giấy phép MIT, mọi người được phép miễn phí sử dụng, sao chép, sửa đổi, hợp nhất, công bố, phân phối, cấp phép lại hoặc bán phần mềm và tài liệu đi kèm, với điều kiện giữ thông báo bản quyền và giấy phép trong mọi bản sao hoặc phần đáng kể của phần mềm. Phần mềm được cung cấp nguyên trạng, không có bất kỳ bảo đảm nào; tác giả và chủ sở hữu bản quyền không chịu trách nhiệm cho các yêu cầu bồi thường, thiệt hại hoặc trách nhiệm phát sinh từ phần mềm, việc sử dụng hoặc giao dịch liên quan.</p><p>Văn bản giấy phép gốc có giá trị pháp lý:</p>
 
         Copyright © 2025 Josia Pietsch<br/><br/>
         Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:<br/><br/>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.<br/><br/>THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <br/><br/>
 
         <h2>Launcher</h2>
-        The original project by Finn Glas.
+        Dự án gốc của Finn Glas.
         <p><a href=\"https://github.com/finnmglas/launcher\">github.com/finnmglas/launcher</a></p>
 
-        <p>MIT License</p>
+        <p>Giấy phép MIT — diễn giải tiếng Việt</p><p>Theo giấy phép MIT, mọi người được phép miễn phí sử dụng, sao chép, sửa đổi, hợp nhất, công bố, phân phối, cấp phép lại hoặc bán phần mềm và tài liệu đi kèm, với điều kiện giữ thông báo bản quyền và giấy phép trong mọi bản sao hoặc phần đáng kể của phần mềm. Phần mềm được cung cấp nguyên trạng, không có bất kỳ bảo đảm nào; tác giả và chủ sở hữu bản quyền không chịu trách nhiệm cho các yêu cầu bồi thường, thiệt hại hoặc trách nhiệm phát sinh từ phần mềm, việc sử dụng hoặc giao dịch liên quan.</p><p>Văn bản giấy phép gốc có giá trị pháp lý:</p>
 
         Copyright © 2020 Finn Glas<br/><br/>
         Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:<br/><br/>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.<br/><br/>THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
