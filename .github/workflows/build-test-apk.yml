@@ -1,0 +1,84 @@
+name: Build APK thử nghiệm
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/cloud-test-build]
+  pull_request:
+    branches: [master]
+    paths:
+      - '.github/workflows/build-test-apk.yml'
+      - 'app/**'
+      - 'mobile/**'
+
+permissions:
+  contents: read
+
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: temurin
+        cache: gradle
+    - uses: actions/setup-go@v5
+      with:
+        go-version: '1.25.x'
+    - name: Cài Android SDK 36
+      run: sdkmanager "platforms;android-36"
+    - name: Install Android NDK
+      run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install "ndk;28.1.13356709"
+    - name: Build tsnet.aar with gomobile
+      # tsnet (tailscale.com/tsnet) gives the launcher its own embeddable tailnet
+      # connection - see this repo's CLAUDE.md for why (replaces the standalone
+      # Tailscale app + the DoT-to-Pi Private DNS approach). Binds against
+      # mobile/tsembed, a thin wrapper (not tsnet.Server directly - gobind can't
+      # generate bindings for tsnet.Server's own methods, several of which return
+      # more values than gobind supports; see mobile/tsembed's package doc).
+      # gomobile compiles it (and its transitive deps - WireGuard, the userspace
+      # netstack, etc.) into an Android-consumable .aar; app/build.gradle.kts
+      # references the output by path. arm64-only since that's the only
+      # architecture either test device needs - see CLAUDE.md if that ever needs
+      # to change.
+      run: |
+        export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.1.13356709"
+        go install golang.org/x/mobile/cmd/gomobile@latest
+        go install golang.org/x/mobile/cmd/gobind@latest
+        mkdir -p app/libs
+        cd mobile
+        go get tailscale.com/tsnet@latest
+        # Works around a real, currently-open upstream gap (tailscale/tailscale#17311):
+        # tsnet.Server.Start calls Go's net.Interfaces() internally, which Android's
+        # SELinux policy blocks for unprivileged apps - see tsembed.go's init().
+        go get github.com/wlynxg/anet@latest
+        # Go 1.24+ requires a build tool to be an explicit `tool` dependency in
+        # go.mod, not just globally `go install`'d - gomobile bind builds
+        # generated glue code inside this module's context, so it needs
+        # golang.org/x/mobile declared here too, not just on the CI runner's PATH.
+        go get -tool golang.org/x/mobile/cmd/gobind
+        gomobile init
+        # -checklinkname=0: anet uses //go:linkname internally (a low-level Go
+        # runtime linking mechanism) which Go 1.23+ restricts by default unless
+        # explicitly allowed - see github.com/wlynxg/anet's own build notes.
+        gomobile bind -o ../app/libs/tsnet.aar -target=android/arm64 -androidapi 34 -ldflags="-checklinkname=0" ./tsembed
+    - name: Grant execute permission for gradlew
+      run: chmod +x gradlew
+    - name: Biên dịch APK và kiểm thử đơn vị
+      run: ./gradlew :app:assembleDebug :app:testDebugUnitTest
+    - name: Xác minh APK
+      run: |
+        APK=app/build/outputs/apk/debug/app-debug.apk
+        test -s "$APK"
+        TOOL=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
+        "$TOOL" verify --verbose "$APK"
+        sha256sum "$APK"
+    - name: Xuất APK thử nghiệm
+      uses: actions/upload-artifact@v4
+      with:
+        name: KidsLauncher-Vietnamese-debug
+        path: app/build/outputs/apk/debug/app-debug.apk
+        if-no-files-found: error
