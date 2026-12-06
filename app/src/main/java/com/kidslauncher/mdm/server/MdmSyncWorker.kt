@@ -200,7 +200,11 @@ internal suspend fun dispatchPendingCommand(
 
         "wipe" -> LocateCommands.wipe(dpm, admin)
 
-        "locate" -> reportCommandResult(api, pending.id, success = true, message = "attached to next report")
+        "locate" -> {
+            val supported = android.os.Build.VERSION.SDK_INT >= 31
+            reportCommandResult(api, pending.id, success = supported,
+                message = if (supported) "attached to next report" else "Phiên bản Android này chưa hỗ trợ định vị")
+        }
 
         else -> Log.w(LOG_TAG, "Unknown pending command: ${pending.command}")
     }

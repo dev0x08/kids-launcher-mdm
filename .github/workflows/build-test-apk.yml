@@ -27,7 +27,7 @@ jobs:
         cache: gradle
     - uses: actions/setup-go@v6
       with:
-        go-version: '1.25.x'
+        go-version: '1.26.x'
         cache: false
     - name: Cài Android SDK 36
       run: |
@@ -72,6 +72,15 @@ jobs:
       run: chmod +x gradlew
     - name: Biên dịch APK và kiểm thử đơn vị
       run: ./gradlew :app:assembleDebug :app:testDebugUnitTest
+    - name: Rà soát API Android cũ
+      run: ./gradlew :app:lintDebug
+    - name: Xuất báo cáo tương thích API
+      if: always()
+      uses: actions/upload-artifact@v5
+      with:
+        name: Android-API-Lint
+        path: app/build/reports/lint-results-debug.xml
+        if-no-files-found: warn
     - name: Xác minh APK
       run: |
         APK=app/build/outputs/apk/debug/app-debug.apk
