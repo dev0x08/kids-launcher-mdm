@@ -20,6 +20,8 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Self-granted silently via DevicePolicyManager.setPermissionGrantState, required to call
          BluetoothAdapter.enable()/disable() from the Quick Controls screen on Android 12+. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <!-- Same self-grant pattern, required for BluetoothAdapter.startDiscovery() on Android 12+,
          used by the Quick Controls "manage devices" screen. neverForLocation for the same reason

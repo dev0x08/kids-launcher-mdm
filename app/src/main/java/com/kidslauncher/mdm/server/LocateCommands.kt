@@ -87,6 +87,8 @@ object LocateCommands {
         admin: ComponentName,
         forceFresh: Boolean = false,
     ): Location? {
+        // LocationRequest.Builder is API 31+. Do not expand background tracking to legacy phones.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null
         QuickControls.selfGrantPermission(
             context,
             dpm,
@@ -230,6 +232,7 @@ object LocateCommands {
      * raw GPS whenever it was enabled - as this used to - meant network location, the only source
      * that works indoors, was never even tried on a phone that has it.
      */
+    @androidx.annotation.RequiresApi(31)
     private suspend fun requestFreshFix(context: Context, lm: LocationManager, timeoutMs: Long): Location? {
         val provider = listOf(
             LocationManager.FUSED_PROVIDER,

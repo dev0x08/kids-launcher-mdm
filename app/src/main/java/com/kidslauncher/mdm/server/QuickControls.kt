@@ -187,12 +187,12 @@ object QuickControls {
     fun isLocationEnabled(context: Context): Boolean {
         val lm = context.applicationContext
             .getSystemService(Context.LOCATION_SERVICE) as android.location.LocationManager
-        return lm.isLocationEnabled
+        return androidx.core.location.LocationManagerCompat.isLocationEnabled(lm)
     }
 
     fun setLocationEnabled(dpm: DevicePolicyManager, admin: ComponentName, enabled: Boolean) {
         try {
-            dpm.setLocationEnabled(admin, enabled)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) dpm.setLocationEnabled(admin, enabled)
         } catch (e: Exception) {
             Log.w(LOG_TAG, "Failed to set location enabled=$enabled", e)
         }
@@ -225,7 +225,7 @@ object QuickControls {
         admin: ComponentName,
         onResult: (List<WifiNetworkInfo>) -> Unit,
     ) {
-        selfGrantPermission(context, dpm, admin, android.Manifest.permission.NEARBY_WIFI_DEVICES)
+        if (Build.VERSION.SDK_INT >= 33) selfGrantPermission(context, dpm, admin, android.Manifest.permission.NEARBY_WIFI_DEVICES)
         val appContext = context.applicationContext
         val wm = wifiManager(appContext)
         val granted = androidx.core.content.ContextCompat.checkSelfPermission(
@@ -245,10 +245,10 @@ object QuickControls {
             }
         }
         try {
-            appContext.registerReceiver(
-                receiver,
+            androidx.core.content.ContextCompat.registerReceiver(
+                appContext, receiver,
                 IntentFilter(WifiManager.SCAN_RESULTS_AVAILABLE_ACTION),
-                Context.RECEIVER_NOT_EXPORTED,
+                androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED,
             )
         } catch (e: Exception) {
             Log.w(LOG_TAG, "Failed to register WiFi scan receiver", e)
@@ -310,7 +310,8 @@ object QuickControls {
                 WifiNetworkInfo(
                     ssid = ssid,
                     secured = listOf("WEP", "PSK", "EAP", "SAE").any { result.capabilities.contains(it) },
-                    signalLevel = wm.calculateSignalLevel(result.level),
+                    signalLevel = if (Build.VERSION.SDK_INT >= 30) wm.calculateSignalLevel(result.level)
+                        else WifiManager.calculateSignalLevel(result.level, 5),
                     savedNetworkId = savedIdBySsid[ssid],
                     isConnected = ssid == currentSsid,
                 )
@@ -351,18 +352,22 @@ object QuickControls {
                     SSID = "\"$ssid\""
                     if (secured && !password.isNullOrEmpty()) {
                         allowedKeyManagement.set(WifiConfiguration.KeyMgmt.WPA_PSK)
-                        allowedKeyManagement.set(WifiConfiguration.KeyMgmt.SAE)
+                        if (Build.VERSION.SDK_INT >= 29) allowedKeyManagement.set(WifiConfiguration.KeyMgmt.SAE)
                         preSharedKey = "\"$password\""
                     } else {
                         allowedKeyManagement.set(WifiConfiguration.KeyMgmt.NONE)
                     }
                 }
-                val result = wm.addNetworkPrivileged(config)
-                if (result.statusCode != WifiManager.AddNetworkResult.STATUS_SUCCESS) {
-                    Log.w(LOG_TAG, "addNetworkPrivileged failed for $ssid: ${result.statusCode}")
-                    return false
+                if (Build.VERSION.SDK_INT >= 31) {
+                    val result = wm.addNetworkPrivileged(config)
+                    if (result.statusCode != WifiManager.AddNetworkResult.STATUS_SUCCESS) return false
+                    result.networkId
+                } else {
+                    @Suppress("DEPRECATION")
+                    val id = wm.addNetwork(config)
+                    if (id < 0) return false
+                    id
                 }
-                result.networkId
             }
             wm.enableNetwork(networkId, true)
         } catch (e: Exception) {
@@ -454,7 +459,7 @@ object QuickControls {
         onDeviceFound: (BluetoothDeviceInfo) -> Unit,
         onFinished: () -> Unit,
     ): BroadcastReceiver? {
-        selfGrantPermission(context, dpm, admin, android.Manifest.permission.BLUETOOTH_SCAN)
+        if (Build.VERSION.SDK_INT >= 31) selfGrantPermission(context, dpm, admin, android.Manifest.permission.BLUETOOTH_SCAN)
         grantBluetoothConnectIfNeeded(context, dpm, admin)
         val adapter = BluetoothAdapter.getDefaultAdapter()
         if (adapter == null) {
@@ -475,8 +480,8 @@ object QuickControls {
             override fun onReceive(ctx: Context?, intent: Intent?) {
                 when (intent?.action) {
                     BluetoothDevice.ACTION_FOUND -> {
-                        val device = intent.getParcelableExtra(
-                            BluetoothDevice.EXTRA_DEVICE,
+                        val device = androidx.core.content.IntentCompat.getParcelableExtra(
+                            intent, BluetoothDevice.EXTRA_DEVICE,
                             BluetoothDevice::class.java,
                         )
                         device?.let { onDeviceFound(it.toInfo()) }
@@ -491,7 +496,7 @@ object QuickControls {
             addAction(BluetoothAdapter.ACTION_DISCOVERY_FINISHED)
         }
         try {
-            appContext.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+            androidx.core.content.ContextCompat.registerReceiver(appContext, receiver, filter, androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED)
         } catch (e: Exception) {
             Log.w(LOG_TAG, "Failed to register Bluetooth discovery receiver", e)
             return null

@@ -23,7 +23,7 @@
 
 ## Yêu cầu và cài đặt
 
-- Android 14 trở lên (API 34).
+- Android 8.0 trở lên (API 26), bản thử nghiệm tương thích ngược. Android 8.0–8.1 không ép kiosk do thiếu API kiểm tra keyguard an toàn; Android dưới 14 bảo toàn ứng dụng hệ thống và không hỗ trợ đầy đủ tính năng mới. Chưa xác nhận trên thiết bị thực tế.
 - Có máy chủ [kid-phone-server][server-repo] hoạt động và tài khoản phụ huynh.
 - Một số chức năng yêu cầu quyền Device Owner; việc cài APK thông thường không tự cấp quyền này.
 - Đọc [hướng dẫn triển khai máy chủ](https://github.com/dev0x08/kid-phone-server/blob/master/DEPLOY.md) trước khi thiết lập thiết bị. Sao lưu dữ liệu trước khi khôi phục cài đặt gốc và chỉ thiết lập trên thiết bị bạn có quyền quản lý.

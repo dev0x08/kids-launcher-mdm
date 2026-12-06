@@ -98,7 +98,15 @@ internal fun controllablePackages(context: Context): List<String> {
  * bricking boot.
  */
 internal fun bootExemptPackages(context: Context): Set<String> =
-    if (ownHomeIsDirectBootAware(context)) emptySet() else homeProviderPackages(context.packageManager)
+    if (Build.VERSION.SDK_INT < 34) {
+        // OEM legacy firmware may still depend on its original HOME and settings apps.
+        val pm = context.packageManager
+        val systemApps = pm.getInstalledApplications(PackageManager.MATCH_UNINSTALLED_PACKAGES)
+            .filter { (it.flags and (ApplicationInfo.FLAG_SYSTEM or ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) != 0 }
+            .map { it.packageName }
+        val dialer = runCatching { context.getSystemService(TelecomManager::class.java)?.defaultDialerPackage }.getOrNull()
+        (systemApps + homeProviderPackages(pm) + listOfNotNull(dialer)).toSet()
+    } else if (ownHomeIsDirectBootAware(context)) emptySet() else homeProviderPackages(context.packageManager)
 
 private fun ownHomeIsDirectBootAware(context: Context): Boolean = try {
     context.packageManager.getActivityInfo(
@@ -173,7 +181,7 @@ object AppEnforcer {
         val overrideActive = OfflineOverride.isActive() || LauncherPreferences.mdm().restrictionsPaused()
         val effectivePolicy = if (overrideActive) null else policy
 
-        enforceDefaultHome(dpm, admin, context)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) enforceDefaultHome(dpm, admin, context)
 
         restoreBootExemptPackages(dpm, admin, context)
 
@@ -204,13 +212,14 @@ object AppEnforcer {
 
         applySideloadRestriction(dpm, admin, blockSideloading = !overrideActive)
 
-        applyDebuggingRestriction(dpm, admin, policy, overrideActive)
+        // Keep the parent's recovery path available on unverified old firmware.
+        if (Build.VERSION.SDK_INT >= 34) applyDebuggingRestriction(dpm, admin, policy, overrideActive)
 
-        applyBrowserPolicy(dpm, admin, context, locked = !overrideActive)
+        if (Build.VERSION.SDK_INT >= 34) applyBrowserPolicy(dpm, admin, context, locked = !overrideActive)
 
         // Settings, not restrictions: unaffected by the offline override / pause switch, and left
         // as they are when there's no policy at all (OfflineOverride passes null).
-        if (policy != null) applyMessengerConfig(dpm, admin, context, policy)
+        if (Build.VERSION.SDK_INT >= 34 && policy != null) applyMessengerConfig(dpm, admin, context, policy)
     }
 
     /**
@@ -322,11 +331,14 @@ object AppEnforcer {
         val ownPackage = context.packageName
         val allowedPackages = effectivePolicy?.allowlist?.takeIf { it.isNotEmpty() }?.toSet()
         val screenLocked = effectivePolicy != null && mdm.lockReason() != LockReason.NONE
-        val shouldEngageKiosk = screenLocked || (allowedPackages != null && effectivePolicy?.kioskDesired == true)
+        // API 26–27 cannot verify keyguard-safe lock-task features. Never pin them.
+        val shouldEngageKiosk = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P &&
+            (screenLocked || (allowedPackages != null && effectivePolicy?.kioskDesired == true))
         val lockTaskFeatures =
             if (screenLocked) LOCKED_LOCK_TASK_FEATURES.toLong() else effectivePolicy?.lockTaskFeatures ?: 0
         val pinnedPackages =
-            if (screenLocked) lockedLockTaskPackages(context, allowedPackages) else allowedPackages.orEmpty() + ownPackage
+            if (screenLocked) lockedLockTaskPackages(context, allowedPackages) else allowedPackages.orEmpty() + ownPackage +
+                (if (Build.VERSION.SDK_INT < 34) setOfNotNull(defaultDialerPackage(context)) else emptySet())
 
         if (!shouldEngageKiosk) {
             try {
@@ -351,7 +363,7 @@ object AppEnforcer {
         // resolvable either - see kid-phone-server's CLAUDE.md for the full incident). Failing
         // closed to "not pinned this cycle" is safe either way, since apply() re-runs every ~2
         // minutes (or sooner via SSE push) and will retry.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             if (!applyLockTaskFeaturesVerified(dpm, admin, lockTaskFeatures.toInt())) {
                 Log.w(LOG_TAG, "Refusing to pin kiosk this cycle - lock task features never verified")
                 return
@@ -375,7 +387,7 @@ object AppEnforcer {
      */
     private fun lockedLockTaskPackages(context: Context, allowedPackages: Set<String>?): Set<String> {
         val dialer = defaultDialerPackage(context)
-        val keepDialer = dialer != null && (allowedPackages == null || dialer in allowedPackages)
+        val keepDialer = dialer != null && (Build.VERSION.SDK_INT < 34 || allowedPackages == null || dialer in allowedPackages)
         return setOfNotNull(context.packageName, dialer.takeIf { keepDialer })
     }
 
@@ -393,6 +405,7 @@ object AppEnforcer {
      * trusting the setter not to throw, since a silent mismatch is exactly what would otherwise
      * let a device get pinned without the keyguard bit actually applied.
      */
+    @androidx.annotation.RequiresApi(28)
     private fun applyLockTaskFeaturesVerified(dpm: DevicePolicyManager, admin: ComponentName, features: Int): Boolean {
         repeat(2) { attempt ->
             try {
@@ -542,6 +555,7 @@ object AppEnforcer {
         admin: ComponentName,
     ) {
         try {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return
             dpm.setGlobalPrivateDnsModeOpportunistic(admin)
             dpm.addUserRestriction(admin, UserManager.DISALLOW_CONFIG_PRIVATE_DNS)
         } catch (e: Exception) {
@@ -755,7 +769,11 @@ object AppEnforcer {
         context: Context,
     ) {
         val pm = context.packageManager
-        for (packageName in bootExemptPackages(context) - context.packageName) {
+        // Avoid changing hundreds of OEM/core packages merely because they are excluded from management.
+        val restorePackages = if (Build.VERSION.SDK_INT < 34) {
+            homeProviderPackages(pm) + listOfNotNull(defaultDialerPackage(context))
+        } else bootExemptPackages(context)
+        for (packageName in restorePackages - context.packageName) {
             try {
                 if (dpm.isApplicationHidden(admin, packageName)) {
                     val ok = dpm.setApplicationHidden(admin, packageName, false)
