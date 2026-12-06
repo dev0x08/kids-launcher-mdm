@@ -1,6 +1,6 @@
 # Hướng dẫn kỹ thuật — Android
 
-Tài liệu tổng quan tiếng Việt cho người duy trì bản Việt hóa. [CLAUDE.md](CLAUDE.md) lưu các ghi chú chi tiết và lịch sử kỹ thuật của dự án gốc, gồm cả các nội dung đã lỗi thời; đối chiếu mã nguồn hiện tại trước khi áp dụng.
+Tài liệu tổng quan tiếng Việt cho người duy trì bản Việt hóa. [CLAUDE.md](CLAUDE.md) cung cấp các mục kỹ thuật bằng tiếng Việt và liên kết đối chiếu bản gốc; các ghi chú lịch sử có thể đã lỗi thời.
 
 ## Kiến trúc
 
