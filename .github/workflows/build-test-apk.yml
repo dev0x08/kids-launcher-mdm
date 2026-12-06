@@ -3,7 +3,7 @@ name: Build APK thử nghiệm
 on:
   workflow_dispatch:
   push:
-    branches: [feature/cloud-test-build]
+    branches: [feature/cloud-test-build, hotfix/android-legacy-launch, master]
   pull_request:
     branches: [master]
     paths:
@@ -68,7 +68,7 @@ jobs:
         # -checklinkname=0: anet uses //go:linkname internally (a low-level Go
         # runtime linking mechanism) which Go 1.23+ restricts by default unless
         # explicitly allowed - see github.com/wlynxg/anet's own build notes.
-        gomobile bind -o ../app/libs/tsnet.aar -target=android/arm64,android/arm -androidapi 26 -ldflags="-checklinkname=0" ./tsembed
+        gomobile bind -o ../app/libs/tsnet.aar -target=android/arm64,android/arm,android/amd64 -androidapi 26 -ldflags="-checklinkname=0" ./tsembed
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
     - name: Biên dịch APK và kiểm thử đơn vị
@@ -95,9 +95,45 @@ jobs:
         grep '^native-code:' apk-badging.txt | grep -F 'arm64-v8a' | grep -F 'armeabi-v7a'
         unzip -l "$APK" | grep -F 'lib/arm64-v8a/libgojni.so'
         unzip -l "$APK" | grep -F 'lib/armeabi-v7a/libgojni.so'
+    - name: Kiểm tra ABI giả lập
+      run: unzip -l app/build/outputs/apk/debug/app-debug.apk | grep -F 'lib/x86_64/libgojni.so'
     - name: Xuất APK thử nghiệm
       uses: actions/upload-artifact@v5
       with:
         name: KidsLauncher-Vietnamese-debug
         path: app/build/outputs/apk/debug/app-debug.apk
         if-no-files-found: error
+
+  legacy-launch:
+    needs: debug
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [26, 29]
+    steps:
+    - uses: actions/checkout@v5
+    - uses: actions/download-artifact@v5
+      with:
+        name: KidsLauncher-Vietnamese-debug
+        path: test-apk
+    - name: Enable KVM
+      run: |
+        echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+        sudo udevadm control --reload-rules
+        sudo udevadm trigger --name-match=kvm
+    - uses: reactivecircus/android-emulator-runner@v2
+      with:
+        api-level: ${{ matrix.api }}
+        arch: x86_64
+        target: google_apis
+        disable-animations: true
+        script: bash tests/smoke-launch.sh
+    - name: Xuất log và ảnh khởi động
+      if: always()
+      uses: actions/upload-artifact@v5
+      with:
+        name: Legacy-launch-api-${{ matrix.api }}
+        path: smoke-output/
+        if-no-files-found: warn

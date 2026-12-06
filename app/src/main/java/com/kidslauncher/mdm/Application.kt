@@ -131,9 +131,13 @@ class Application : android.app.Application() {
         // TODO  Error: Invalid resource ID 0x00000000.
         // DynamicColors.applyToActivitiesIfAvailable(this)
 
-        Thread.setDefaultUncaughtExceptionHandler { _, throwable ->
-            sendCrashNotification(this@Application, throwable)
-            exitProcess(1)
+        val systemHandler = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
+            android.util.Log.e("KidSpaceStartup", "Uncaught exception", throwable)
+            runCatching { sendCrashNotification(this@Application, throwable) }
+            // Retain Android's normal crash reporting instead of silently exiting.
+            if (systemHandler != null) systemHandler.uncaughtException(thread, throwable)
+            else exitProcess(1)
         }
 
         // HomeActivity is direct-boot-aware, so this process can start before the first unlock
